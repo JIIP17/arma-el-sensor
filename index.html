@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arma el sensor</title>
+<meta name="description" content="Un juego de un solo botón: suelta las siete piezas de un sensor de campo y haz que el cultivo cobre vida.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="Arma el sensor">
+<meta property="og:description" content="Siete piezas, un botón. ¿Cuántos sensores logras plantar?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jiip17.github.io/arma-el-sensor/">
+<meta property="og:image" content="https://jiip17.github.io/arma-el-sensor/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="piezas/cristal.webp" type="image/webp">
+<link rel="preload" href="fuentes/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="lienzo" role="img" aria-label="Escena del juego"></canvas>
+
+<div id="marcador" hidden>
+  <div class="izq"><p class="dato"><span id="puntos">0</span></p><p class="nota" id="nivel"></p></div>
+  <div class="der">
+    <p class="repuestos" id="repuestos"></p>
+    <button class="icono" id="sonido" type="button"></button>
+    <button class="icono" id="pausa" type="button"></button>
+  </div>
+</div>
+<p id="aviso" aria-live="polite"></p>
+<p id="guia" hidden></p>
+
+<main id="menu">
+  <h1 id="titulo"></h1>
+  <p id="bajada"></p>
+  <dl id="resumen" hidden></dl>
+  <div class="botones"><button id="jugar" type="button"></button><button id="compartir" type="button" hidden></button></div>
+  <p class="autor"><span id="hecho"></span> <a href="https://github.com/JIIP17">Jose Luis Lipa Cerna</a> · <a href="https://crenlx.com">crenlx.com</a></p>
+</main>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script type="module" src="juego.js"></script>
+</body>
+</html>

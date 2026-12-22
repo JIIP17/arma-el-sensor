@@ -1,0 +1,74 @@
+@font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url(fuentes/Geist-Regular.woff2) format("woff2"); }
+@font-face { font-family: Geist; font-weight: 500; font-display: swap; src: url(fuentes/Geist-Medium.woff2) format("woff2"); }
+@font-face { font-family: Geist; font-weight: 600; font-display: swap; src: url(fuentes/Geist-SemiBold.woff2) format("woff2"); }
+
+:root {
+  --fondo: #0b0d12;
+  --tinta: #f2f4f8;
+  --medio: #a3a9b6;
+  --acento: #6e9bff;
+  --borde: rgb(255 255 255 / 0.14);
+  --lado: max(20px, env(safe-area-inset-left));
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; background: var(--fondo); color: var(--tinta); font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--tinta); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+/* ── Marcador ── */
+#marcador { position: fixed; inset: max(16px, env(safe-area-inset-top)) var(--lado) auto; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 1; }
+.dato { font-size: clamp(34px, 6vw, 52px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.nota { margin-top: 6px; white-space: nowrap; font-size: 15px; color: var(--medio); }
+.der { display: flex; align-items: center; gap: 8px; }
+.repuestos { display: flex; gap: 6px; margin-right: 8px; }
+.repuestos img { width: 40px; height: auto; transition: opacity 0.3s, transform 0.3s; }
+.repuestos img.gastado { opacity: 0.18; transform: translateY(4px) scale(0.86); }
+.icono { pointer-events: auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--borde); background: rgb(11 13 18 / 0.6); }
+.icono:hover { background: rgb(255 255 255 / 0.1); }
+.icono svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Avisos al soltar cada pieza ── */
+#aviso { position: fixed; left: 50%; top: 27%; translate: -50% 0; font-size: clamp(24px, 4.4vw, 38px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; opacity: 0; pointer-events: none; }
+#aviso.sube { animation: sube 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#aviso.perfecto { color: #cddcff; text-shadow: 0 0 26px rgb(110 155 255 / 0.85); }
+#aviso.falla { color: #ff8a7f; }
+@keyframes sube { 0% { opacity: 0; transform: translateY(18px) scale(0.94); } 18% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px); } }
+
+#guia { position: fixed; inset: auto 0 max(22px, env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 10px 18px; border-radius: 22px; background: rgb(11 13 18 / 0.78); text-align: center; text-wrap: balance; line-height: 1.4; font-size: 16px; color: var(--tinta); pointer-events: none; }
+body:has(#menu:not([hidden])) #guia { visibility: hidden; }
+#guia kbd { font: inherit; padding: 3px 9px; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 7px; background: rgb(255 255 255 / 0.07); }
+
+/* ── Menú y fin de partida ── */
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; padding: 24px clamp(24px, 8vw, 120px); background: linear-gradient(90deg, rgb(11 13 18 / 0.94) 0%, rgb(11 13 18 / 0.72) 34%, rgb(11 13 18 / 0) 62%); }
+h1 { font-size: clamp(44px, 8.4vw, 104px); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; max-width: 8ch; }
+#bajada { max-width: 34ch; font-size: clamp(17px, 2vw, 21px); line-height: 1.5; color: #c9ced8; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+#jugar, #compartir { min-height: 52px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 600; border: 1px solid transparent; }
+#jugar { background: var(--tinta); color: #0b0d12; }
+#jugar:hover { background: #d9dde5; }
+#jugar:disabled { opacity: 0.6; cursor: default; }
+#compartir { background: transparent; border-color: var(--borde); font-weight: 500; }
+#compartir:hover { background: rgb(255 255 255 / 0.08); }
+.autor { margin-top: 18px; font-size: 15px; color: var(--medio); }
+#resumen { display: flex; flex-wrap: wrap; gap: 10px 34px; }
+#resumen dt { font-size: 15px; color: var(--medio); }
+#resumen dd { font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  #menu { justify-content: flex-end; padding-bottom: max(40px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgb(11 13 18 / 0.97) 24%, rgb(11 13 18 / 0.75) 48%, rgb(11 13 18 / 0) 74%); }
+  .repuestos img { width: 32px; }
+  /* En pantallas angostas los repuestos bajan a su propia fila: con el puntaje largo, la pausa se salía de la pantalla. */
+  .der { flex-wrap: wrap; justify-content: flex-end; width: 116px; }
+  .repuestos { order: 3; margin: 0; }
+}
+/* Celular echado */
+@media (max-height: 420px) { h1 { font-size: 40px; max-width: none; } #menu { gap: 10px; } .autor { margin-top: 2px; } }
+@media (prefers-reduced-motion: reduce) { #aviso.sube { animation-timing-function: steps(1, end); } }
