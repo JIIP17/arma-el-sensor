@@ -6,7 +6,7 @@
 
 Un juego de un solo botón. Siete piezas viajan por un riel y las sueltas sobre la barra: batería, copa, bandeja, placa, junta, bisel y panel solar. Cuando el sensor está completo, manda su señal y el campo seco cobra vida.
 
-> **English.** A one-button game made with the exploded view of the field sensor on crenlx.com. Drop seven parts onto the rod; when the sensor is complete it sends its signal and the dry field sprouts. Plain JavaScript, no libraries, no build step. Add `?l=en` to the address to play in English.
+> **English.** A one-button game made with the exploded view of the field sensor on enginelx.com. Drop seven parts onto the rod; when the sensor is complete it sends its signal and the dry field sprouts. Plain JavaScript, no libraries, no build step. Add `?l=en` to the address to play in English.
 
 ## Cómo se juega
 
@@ -31,6 +31,6 @@ y abre `http://localhost:8000`.
 
 ## Licencia
 
-El código tiene licencia [MIT](LICENSE). Las imágenes de `piezas/` son de [CRENLX](https://crenlx.com) y no se pueden reutilizar sin permiso. La tipografía es [Geist](https://github.com/vercel/geist-font), con [licencia OFL](fuentes/LICENCIA-Geist-OFL.txt).
+El código tiene licencia [MIT](LICENSE). Las imágenes de `piezas/` son de [EngineLX](https://enginelx.com) y no se pueden reutilizar sin permiso. La tipografía es [Geist](https://github.com/vercel/geist-font), con [licencia OFL](fuentes/LICENCIA-Geist-OFL.txt).
 
 Hecho por [Jose Luis Lipa Cerna](https://github.com/JIIP17).

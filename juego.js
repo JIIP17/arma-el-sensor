@@ -1,6 +1,6 @@
 /* Arma el sensor — un juego de un solo botón.
  *
- * Las piezas son las del despiece del sensor de campo de crenlx.com. Todo se mide en los píxeles de esa imagen
+ * Las piezas son las del despiece del sensor de campo de enginelx.com. Todo se mide en los píxeles de esa imagen
  * (768 × 1376): `y` es donde queda cada pieza con el sensor cerrado. Sin librerías ni compilación.
  */
 
@@ -311,7 +311,7 @@ function dibujar() {
   // En el menú, el sensor se corre a la derecha (o arriba) para dejar sitio al título.
   const angosta = ancho <= 720 || ancho < alto, m = e.modo === "menu" || e.pausa ? 1 : 0; e.menu = (e.menu ?? m) + (m - (e.menu ?? m)) * 0.09;
   const corre = angosta ? 0 : e.menu * Math.min(420, mitad * 0.42), k = escala * (angosta ? 1 - 0.44 * e.menu : 1), Y0 = angosta ? e.menu * (alto * 0.045 - 205 * k) : 0;
-  // Mismo fondo que la portada de crenlx.com: casi negro, con el brillo azul del logo detrás del sensor.
+  // Mismo fondo que la portada de enginelx.com: casi negro, con el brillo azul del logo detrás del sensor.
   const fx = ancho / 2 + corre * k, fy = Y0 + 660 * k, F = x.createRadialGradient(fx, fy, 0, fx, fy, 780 * k);
   x.fillStyle = "#0b0d12"; x.fillRect(0, 0, ancho, alto);
   F.addColorStop(0, "rgb(45 107 255 / 0.27)"); F.addColorStop(0.45, "rgb(45 107 255 / 0.1)"); F.addColorStop(1, "rgb(45 107 255 / 0)"); x.fillStyle = F; x.fillRect(0, 0, ancho, alto);
