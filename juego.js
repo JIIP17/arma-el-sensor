@@ -126,7 +126,7 @@ const base = () => Math.sin(e.t * 1.7) * 30 * e.tiembla;
 const viento = () => (e.clima === "viento" ? 1 : 0);
 
 /** Mitad del recorrido del riel: lo que cabe en la pantalla, sin pasarse. */
-const recorrido = () => Math.min(400, mitad - 118);
+const recorrido = () => Math.max(40, Math.min(400, mitad - 118));
 function nuevaPieza() {
   // En pantallas angostas el recorrido es corto: el ritmo sube para que la pieza cruce el centro a la misma velocidad.
   const v = 500 * (1 + 0.1 * Math.min(e.sensores, 12)) * (1 + 0.045 * e.puestas);
@@ -173,7 +173,7 @@ function encajar(p, dx) {
   if (e.puestas === PIEZAS.length) {
     e.pieza = null; e.modo = "listo"; e.listoEn = e.t; e.sensores++; e.puntos += 200 + 50 * e.sensores;
     if (e.repuestos < 3) e.repuestos++;
-    sonido.listo(); setTimeout(() => e.modo === "listo" && avisar(T.listo, "perfecto"), 420);
+    e.saluda = true; sonido.listo();
   } else nuevaPieza();
   pintarMarcador();
 }
@@ -189,7 +189,7 @@ function terminar() {
   if (e.puntos > e.mejor) { e.mejor = e.puntos; guardado.poner("mejor", e.mejor); }
   e.modo = "menu"; e.acabo = true; e.menuEn = e.t; $("aviso").className = ""; $("guia").hidden = true;
   $("titulo").textContent = T.fin(e.sensores); $("bajada").textContent = T.bajadaFin; $("jugar").textContent = T.otra; $("compartir").hidden = false; $("compartir").textContent = T.compartir;
-  $("resumen").replaceChildren(...[[T.puntos, e.puntos.toLocaleString("en-US")], [T.precision, `${p} %`], [T.mejor, e.mejor.toLocaleString("en-US")]].map(([a, b]) => { const d = document.createElement("div"), k = document.createElement("dt"), v = document.createElement("dd"); k.textContent = a; v.textContent = b; d.append(k, v); return d; }));
+  $("resumen").replaceChildren(...[[T.puntos, e.puntos.toLocaleString("en-US")], [T.precision, EN ? `${p}%` : `${p} %`], [T.mejor, e.mejor.toLocaleString("en-US")]].map(([a, b]) => { const d = document.createElement("div"), k = document.createElement("dt"), v = document.createElement("dd"); k.textContent = a; v.textContent = b; d.append(k, v); return d; }));
   $("resumen").hidden = false; $("marcador").hidden = true; $("menu").hidden = false; $("jugar").focus({ preventScroll: true });
 }
 const precision = () => (e.aciertos.length ? Math.round((100 * e.aciertos.reduce((a, b) => a + b, 0)) / e.aciertos.length) : 0);
@@ -237,6 +237,7 @@ function avanzar(dt) {
   }
   if (e.modo === "listo") {
     const s = e.t - e.listoEn;
+    if (e.saluda && s > 0.42) { e.saluda = false; avisar(T.listo, "perfecto"); }
     e.luz = suave((s - 0.25) / 0.35);
     e.ondas = [0.45, 0.9, 1.35].map((i) => (s - i) / 1.7).filter((u) => u > 0 && u < 1);
     e.vida = sale((s - 0.55) / 2.1);
@@ -375,7 +376,7 @@ $("sonido").addEventListener("click", (ev) => {
   if (ev.detail) $("sonido").blur(); // con el ratón o el dedo, el espacio debe seguir soltando piezas
   sonido.si = !sonido.si; guardado.poner("sonido", sonido.si); sonido.abrir(); pintarSonido(); });
 $("compartir").addEventListener("click", async () => {
-  const datos = { title: T.titulo, text: T.texto(e.sensores, precision()), url: location.origin + location.pathname };
+  const datos = { title: T.titulo, text: T.texto(e.sensores, precision()), url: location.origin + location.pathname + (new URLSearchParams(location.search).has("l") ? `?l=${EN ? "en" : "es"}` : "") };
   try { if (navigator.share) await navigator.share(datos); else { await navigator.clipboard.writeText(`${datos.text} ${datos.url}`); $("compartir").textContent = T.copiado; setTimeout(() => ($("compartir").textContent = T.compartir), 1600); } } catch (error) {
     if (error?.name === "AbortError") return; // la persona cerró el menú de compartir
     $("compartir").textContent = T.noCopiado; setTimeout(() => ($("compartir").textContent = T.compartir), 2200);
